@@ -417,6 +417,55 @@ count_fp, taker_side (deprecated), taker_outcome_side, taker_book_side, is_block
 
 ---
 
+## 10a. Findings from the first real pull (12 markets, 192 candles, 392k trades)
+
+Verified by pulling `KXBTC15M` 1-minute candles and trades and running
+`kalshi-pull validate`.
+
+### ⚠️ Every market emits one post-close candle with an EMPTY BOOK
+
+This is the most important practical finding so far, and it is 100% systematic:
+**12 of 12 markets** had exactly one candle after `close_time` with
+
+```
+yes_bid_close = 0.0000   yes_ask_close = 1.0000   price_close = NULL   volume = 0
+```
+
+`bid 0 / ask 1` is an empty order book, not a price. Two consequences:
+
+1. **A naive mid-price is `(0 + 1) / 2 = 0.50`.** On a market that expired at
+   `0.0010`, that is a fabricated 50-cent jump at the exact moment of expiry — it would
+   invent signals and fills at the worst possible bar. By contrast every in-life candle in
+   the sample had a 1-cent median spread, so this bar is wildly out of family.
+2. The `% of life covered` figure reads **106.7%** (16 candles over a 15-minute life),
+   which is what surfaced it.
+
+Handled by: `check_empty_book_candles` in the validator, and the loader dropping
+post-close candles by default (`include_post_close=False`).
+
+### Volume reconciles exactly across two independent endpoints
+
+Summed candle `volume` matched summed trade `count` to floating-point precision
+(|diff| ≈ 1e-9, 0.000%) for all 5 sampled markets. Candles and trades are served by
+different endpoints, so this is a genuine end-to-end check that parsing, fixed-point
+conversion and window alignment are all correct. Note the window alignment that makes it
+work: a candle labelled `end_period_ts` covers `(end - interval, end]`, so the matching
+trade window opens one interval *before* the first candle's label.
+
+### Liquidity is extreme on these series
+
+A single 15-minute `KXBTC15M` market trades ~5,000,000 contracts across ~56,000 trades.
+All 180 in-life candles had a trade price (zero nulls) and a 1-cent median spread. So for
+the top crypto series, "no quote" and "no trade" bars are essentially absent — but that is
+a property of *these* series, not of Kalshi, and thinner markets will look very different.
+
+### Request efficiency
+
+The 12-market, 15-day candle pull cost **4 HTTP requests** (1 cutoff + 3 batch). Grouping
+markets by trading window and merging into day buckets took the plan from 12 requests to 3.
+
+---
+
 ## 11. Summary of corrections to the starting assumptions
 
 | Assumption in the brief | Finding |
@@ -440,6 +489,8 @@ count_fp, taker_side (deprecated), taker_outcome_side, taker_book_side, is_block
 | — | ⚠️ new: filter-status vocabulary ≠ response-status vocabulary |
 | — | ⚠️ new: `/historical/markets` has no date filters |
 | — | ⚠️ new: unauthenticated IP rate limit is tight and shared |
+| — | ⚠️ new: every market emits one post-close candle with an empty book (bid 0 / ask 1), whose naive mid is a fake 0.50 |
+| — | ⚠️ new: `/historical/markets` rejects `mve_filter` *together with* `series_ticker` — the four filters are mutually exclusive as a group |
 
 ---
 
@@ -453,3 +504,5 @@ count_fp, taker_side (deprecated), taker_outcome_side, taker_book_side, is_block
    tuned by observation.
 4. `taker_side` removal date has passed — may vanish without notice (we already prefer the
    replacements).
+5. Whether the post-close empty-book candle also appears on 1-hour and 1-day bars is
+   untested; only 1-minute bars have been pulled so far.

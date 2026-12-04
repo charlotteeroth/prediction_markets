@@ -10,6 +10,7 @@ import logging
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
 
+import polars as pl
 import typer
 from rich.console import Console
 from rich.table import Table
@@ -337,6 +338,55 @@ def trades(
             )
             console.print(ilog.summary())
     DuckDBCatalog(store).rebuild_views()
+
+
+@app.command()
+def validate(
+    table: str = typer.Option("candles_1m", help="candles_1m | candles_1h | candles_1d."),
+    volume_sample: int = typer.Option(5, help="Markets to sample for volume reconciliation."),
+    show_rows: int = typer.Option(10, help="Rows of detail to print per failing check."),
+    coverage_rows: int = typer.Option(25, help="Rows of the coverage table to print."),
+    data_dir: Path = typer.Option(Path("data")),
+) -> None:
+    """Run data-quality checks and print the per-market coverage report."""
+    _setup(False)
+    from pmkt.ingest.validate import Validator
+
+    store = ParquetStore(data_dir)
+    report = Validator(store, table=table).run(volume_sample=volume_sample)
+
+    console.print(f"\n[bold]Data quality — {table}[/bold]")
+    for check in report.checks:
+        colour = "green" if check.passed else ("yellow" if check.severity == "warn" else "red")
+        console.print(f"  [{colour}]{check}[/{colour}]")
+        if check.rows is not None and (not check.passed or check.severity == "warn"):
+            with pl.Config(tbl_rows=show_rows, tbl_width_chars=160, tbl_cols=12):
+                console.print(check.rows.head(show_rows))
+
+    cov = report.coverage
+    if cov is not None and not cov.is_empty():
+        console.print(f"\n[bold]Coverage — {cov.height} market(s)[/bold]")
+        display = cov.select(
+            "ticker", "series_ticker", "status", "tiers", "candles", "life_intervals",
+            "pct_of_life_covered", "pct_quoted", "pct_traded", "candle_volume",
+            "result", "settlement_value", "first_candle", "last_candle",
+        )
+        with pl.Config(tbl_rows=coverage_rows, tbl_width_chars=250, tbl_cols=20):
+            console.print(display.head(coverage_rows))
+        console.print(
+            f"totals: {int(cov['candles'].sum()):,} candles, "
+            f"median quoted {cov['pct_quoted'].median():.1f}%, "
+            f"median traded {cov['pct_traded'].median():.1f}%, "
+            f"median life covered {cov['pct_of_life_covered'].median():.1f}%"
+        )
+
+    if report.failed:
+        console.print(f"\n[red]{len(report.failed)} check(s) FAILED[/red]")
+        raise typer.Exit(1)
+    console.print(
+        f"\n[green]all hard checks passed[/green]"
+        f" ({len(report.warnings)} informational warning(s))"
+    )
 
 
 def _suffix(interval: int) -> str:
