@@ -1,0 +1,15 @@
+name: liquid_crypto
+description: >-
+  The most liquid crypto series on Kalshi. 15-minute BTC/ETH markets dominate exchange
+  volume, so they give the densest 1-minute candle coverage available. Settled markets
+  only, so every market has a known settlement value to backtest against.
+series:
+  - KXBTC15M
+  - KXETH15M
+  - KXBTCD
+statuses:
+  - settled
+min_volume: 100000
+exclude_combos: true
+exclude_scalar: true
+max_markets: 200

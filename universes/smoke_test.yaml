@@ -1,0 +1,13 @@
+name: smoke_test
+description: >-
+  Tiny universe for the post-stage-3 sanity pull: a handful of very liquid settled
+  BTC 15-minute markets over a few days. Small enough to pull politely against the
+  shared unauthenticated rate-limit budget.
+series:
+  - KXBTC15M
+statuses:
+  - settled
+min_volume: 500000
+exclude_combos: true
+exclude_scalar: true
+max_markets: 12

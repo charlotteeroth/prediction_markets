@@ -234,6 +234,7 @@ class KalshiClient:
         status: str | None = None,
         tickers: str | None = None,
         min_close_ts: int | None = None,
+        max_pages: int | None = None,
     ) -> Iterator[dict[str, Any]]:
         """Events are always on the live endpoint, even for pre-cutoff markets.
 
@@ -249,6 +250,7 @@ class KalshiClient:
             },
             key="events",
             limit=200,
+            max_pages=max_pages,
         )
 
     def get_event(self, event_ticker: str) -> dict[str, Any]:
@@ -304,8 +306,18 @@ class KalshiClient:
                     "/historical/markets filters are mutually exclusive: pass only one of "
                     "series_ticker, event_ticker, tickers"
                 )
-            if mve_filter == "exclude":
+            # mve_filter is mutually exclusive with the other three here too, not just
+            # with each other. Verified: passing series_ticker + mve_filter returns
+            # 400 "tickers, event_ticker, series_ticker, and mve_filter filters are
+            # mutually exclusive". So it can only be sent on an unfiltered listing;
+            # otherwise combos are excluded client-side by the caller.
+            if mve_filter == "exclude" and not any(params.values()):
                 params["mve_filter"] = "exclude"
+            elif mve_filter == "exclude":
+                log.debug(
+                    "dropping mve_filter on /historical/markets (mutually exclusive with "
+                    "series/event/ticker filters); filter combos client-side instead"
+                )
             path = "/historical/markets"
         else:
             params = {
