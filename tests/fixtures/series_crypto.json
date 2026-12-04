@@ -1,0 +1,288 @@
+{
+ "series": [
+  {
+   "additional_prohibitions": [
+    "Persons who are employed by any of the Source Agencies are not permitted to trade on the Contract.",
+    "Persons who hold any material, non-public information on the Underlying are not permitted to trade on the Contract."
+   ],
+   "categories": [
+    "Crypto"
+   ],
+   "category": "Crypto",
+   "contract_terms_url": "https://assets.kalshi.com/contract_terms/CRYPTO.pdf",
+   "contract_url": "https://assets.kalshi.com/regulatory/product-certifications/CRYPTO.pdf",
+   "exchange_index": 2,
+   "fee_multiplier": 1,
+   "fee_type": "quadratic",
+   "frequency": "fifteen_min",
+   "last_updated_ts": "2026-11-23T23:58:09.648383Z",
+   "settlement_sources": [
+    {
+     "name": "CF Benchmarks",
+     "url": "https://www.cfbenchmarks.com/"
+    }
+   ],
+   "tags": [
+    "Crypto",
+    "BTC",
+    "15 min",
+    "Bitcoin"
+   ],
+   "ticker": "KXBTC15M",
+   "title": "BTC 15 min",
+   "volume_fp": "43127305582.00"
+  },
+  {
+   "additional_prohibitions": [
+    "Persons who are employed by any of the Source Agencies are not permitted to trade on the Contract.",
+    "Persons who hold any material, non-public information on the Underlying are not permitted to trade on the Contract."
+   ],
+   "categories": [
+    "Crypto"
+   ],
+   "category": "Crypto",
+   "contract_terms_url": "https://assets.kalshi.com/contract_terms/BTC.pdf",
+   "contract_url": "https://assets.kalshi.com/regulatory/product-certifications/BTC.pdf",
+   "exchange_index": 2,
+   "fee_multiplier": 1,
+   "fee_type": "quadratic",
+   "frequency": "hourly",
+   "last_updated_ts": "2026-11-23T23:58:09.648383Z",
+   "settlement_sources": [
+    {
+     "name": "CF Benchmarks",
+     "url": "https://www.cfbenchmarks.com/data/indices/BRTI?ref=blog.cfbenchmarks.com"
+    }
+   ],
+   "tags": [
+    "Crypto",
+    "Hourly",
+    "BTC",
+    "Bitcoin"
+   ],
+   "ticker": "KXBTCD",
+   "title": "Bitcoin price Above/below",
+   "volume_fp": "10321337033.00"
+  },
+  {
+   "additional_prohibitions": [
+    "Persons who are employed by any of the Source Agencies are not permitted to trade on the Contract.",
+    "Persons who hold any material, non-public information on the Underlying are not permitted to trade on the Contract."
+   ],
+   "categories": [
+    "Crypto"
+   ],
+   "category": "Crypto",
+   "contract_terms_url": "https://assets.kalshi.com/contract_terms/CRYPTO.pdf",
+   "contract_url": "https://assets.kalshi.com/regulatory/product-certifications/CRYPTO.pdf",
+   "exchange_index": 2,
+   "fee_multiplier": 1,
+   "fee_type": "quadratic",
+   "frequency": "fifteen_min",
+   "last_updated_ts": "2026-11-23T23:58:09.648383Z",
+   "settlement_sources": [
+    {
+     "name": "CF Benchmarks",
+     "url": "https://www.cfbenchmarks.com/"
+    }
+   ],
+   "tags": [
+    "Crypto",
+    "Ethereum",
+    "ETH",
+    "15 min"
+   ],
+   "ticker": "KXETH15M",
+   "title": "ETH 15 min",
+   "volume_fp": "2562178360.00"
+  },
+  {
+   "additional_prohibitions": [
+    "Persons who are employed by any of the Source Agencies are not permitted to trade on the Contract.",
+    "Persons who hold any material, non-public information on the Underlying are not permitted to trade on the Contract."
+   ],
+   "categories": [
+    "Crypto"
+   ],
+   "category": "Crypto",
+   "contract_terms_url": "https://assets.kalshi.com/contract_terms/CRYPTO.pdf",
+   "contract_url": "https://assets.kalshi.com/regulatory/product-certifications/CRYPTO.pdf",
+   "exchange_index": 2,
+   "fee_multiplier": 1,
+   "fee_type": "quadratic",
+   "frequency": "fifteen_min",
+   "last_updated_ts": "2026-11-23T23:58:09.648383Z",
+   "settlement_sources": [
+    {
+     "name": "CF Benchmarks",
+     "url": "https://www.cfbenchmarks.com/"
+    }
+   ],
+   "tags": [
+    "Crypto",
+    "15 min",
+    "XRP"
+   ],
+   "ticker": "KXXRP15M",
+   "title": "XRP 15 min",
+   "volume_fp": "1234543318.00"
+  },
+  {
+   "additional_prohibitions": [
+    "Persons who are employed by any of the Source Agencies are not permitted to trade on the Contract.",
+    "Persons who hold any material, non-public information on the Underlying are not permitted to trade on the Contract."
+   ],
+   "categories": [
+    "Crypto"
+   ],
+   "category": "Crypto",
+   "contract_terms_url": "https://assets.kalshi.com/contract_terms/CRYPTO.pdf",
+   "contract_url": "https://assets.kalshi.com/regulatory/product-certifications/CRYPTO.pdf",
+   "exchange_index": 2,
+   "fee_multiplier": 1,
+   "fee_type": "quadratic",
+   "frequency": "fifteen_min",
+   "last_updated_ts": "2026-11-23T23:58:09.648383Z",
+   "settlement_sources": [
+    {
+     "name": "CF Benchmarks",
+     "url": "https://www.cfbenchmarks.com/"
+    }
+   ],
+   "tags": [
+    "Crypto",
+    "15 min",
+    "SOL",
+    "Solana"
+   ],
+   "ticker": "KXSOL15M",
+   "title": "SOL 15 min",
+   "volume_fp": "1058910313.00"
+  },
+  {
+   "additional_prohibitions": [
+    "Persons who are employed by any of the Source Agencies are not permitted to trade on the Contract.",
+    "Persons who hold any material, non-public information on the Underlying are not permitted to trade on the Contract."
+   ],
+   "categories": [
+    "Crypto"
+   ],
+   "category": "Crypto",
+   "contract_terms_url": "https://assets.kalshi.com/contract_terms/CRYPTO.pdf",
+   "contract_url": "https://assets.kalshi.com/regulatory/product-certifications/CRYPTO.pdf",
+   "exchange_index": 2,
+   "fee_multiplier": 1,
+   "fee_type": "quadratic",
+   "frequency": "fifteen_min",
+   "last_updated_ts": "2026-11-23T23:58:09.648383Z",
+   "settlement_sources": [
+    {
+     "name": "CF Benchmarks",
+     "url": "https://www.cfbenchmarks.com/"
+    }
+   ],
+   "tags": [
+    "Crypto",
+    "DOGE",
+    "15 min"
+   ],
+   "ticker": "KXDOGE15M",
+   "title": "DOGE 15 min",
+   "volume_fp": "647274641.00"
+  },
+  {
+   "additional_prohibitions": [
+    "Persons who are employed by any of the Source Agencies are not permitted to trade on the Contract.",
+    "Persons who hold any material, non-public information on the Underlying are not permitted to trade on the Contract."
+   ],
+   "categories": [
+    "Crypto"
+   ],
+   "category": "Crypto",
+   "contract_terms_url": "https://assets.kalshi.com/contract_terms/CRYPTO.pdf",
+   "contract_url": "https://assets.kalshi.com/regulatory/product-certifications/CRYPTO.pdf",
+   "exchange_index": 2,
+   "fee_multiplier": 1,
+   "fee_type": "quadratic",
+   "frequency": "fifteen_min",
+   "last_updated_ts": "2026-11-23T23:58:09.648383Z",
+   "settlement_sources": [
+    {
+     "name": "CF Benchmarks",
+     "url": "https://www.cfbenchmarks.com/"
+    }
+   ],
+   "tags": [
+    "Crypto",
+    "HYPE",
+    "15 min"
+   ],
+   "ticker": "KXHYPE15M",
+   "title": "HYPE 15 min",
+   "volume_fp": "558062724.00"
+  },
+  {
+   "additional_prohibitions": [
+    "Persons who are employed by any of the Source Agencies are not permitted to trade on the Contract.",
+    "Persons who hold any material, non-public information on the Underlying are not permitted to trade on the Contract."
+   ],
+   "categories": [
+    "Crypto"
+   ],
+   "category": "Crypto",
+   "contract_terms_url": "https://assets.kalshi.com/contract_terms/BTC.pdf",
+   "contract_url": "https://assets.kalshi.com/regulatory/product-certifications/BTC.pdf",
+   "exchange_index": 2,
+   "fee_multiplier": 1,
+   "fee_type": "quadratic",
+   "frequency": "hourly",
+   "last_updated_ts": "2026-11-23T23:58:09.648383Z",
+   "settlement_sources": [
+    {
+     "name": "CF Benchmarks",
+     "url": "https://www.cfbenchmarks.com/data/indices/BRTI?ref=blog.cfbenchmarks.com"
+    }
+   ],
+   "tags": [
+    "Crypto",
+    "Hourly",
+    "BTC",
+    "Bitcoin"
+   ],
+   "ticker": "KXBTC",
+   "title": "Bitcoin range",
+   "volume_fp": "513551047.00"
+  },
+  {
+   "additional_prohibitions": [
+    "Persons who are employed by any of the Source Agencies are not permitted to trade on the Contract.",
+    "Persons who hold any material, non-public information on the Underlying are not permitted to trade on the Contract."
+   ],
+   "categories": [
+    "Crypto"
+   ],
+   "category": "Crypto",
+   "contract_terms_url": "https://assets.kalshi.com/contract_terms/CRYPTO.pdf",
+   "contract_url": "https://assets.kalshi.com/regulatory/product-certifications/CRYPTO.pdf",
+   "exchange_index": 2,
+   "fee_multiplier": 0,
+   "fee_type": "quadratic",
+   "frequency": "annual",
+   "last_updated_ts": "2026-11-23T23:58:09.648383Z",
+   "settlement_sources": [
+    {
+     "name": "CF Benchmarks",
+     "url": "https://www.cfbenchmarks.com/"
+    }
+   ],
+   "tags": [
+    "Crypto",
+    "BTC",
+    "Bitcoin"
+   ],
+   "ticker": "KXBTCY",
+   "title": "BTC price range EOY",
+   "volume_fp": "57133939.00"
+  }
+ ]
+}
