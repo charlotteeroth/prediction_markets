@@ -1,0 +1,65 @@
+# A complete backtest specification. `pmkt run configs/bollinger_basic.yaml`
+#
+# Every key here is optional except `strategy` and one of `universe`/`tickers`.
+name: bollinger_basic
+notes: >
+  Mean reversion on 1-minute bars of short-dated BTC markets. A starting point, not a
+  recommendation: 15-minute markets give only 15 bars each, so a 20-bar window never warms
+  up on them. See the window value below.
+
+strategy: bollinger_mean_reversion
+
+params:
+  # 8 rather than the textbook 20: these markets are 15 bars long, so a 20-bar window
+  # would emit no signal at all before the market closed.
+  window: 8
+  sigma: 2.0
+  # Bands in log-odds space. On price-bounded series a price-space band routinely sits
+  # outside [0, 1], which makes "price touched the lower band" unreachable near the edges.
+  in_log_odds: true
+  size: 100.0
+  max_entry_spread: 0.03
+  no_entry_within_minutes: 2.0
+  force_exit_within_minutes: 1.0
+
+universe: smoke_test
+interval: 1
+data_dir: data
+mode: independent
+
+engine:
+  initial_capital: 10000.0
+  max_contracts_per_market: 1000.0
+  max_concurrent_markets: 10
+  max_capital_fraction_per_trade: 0.25
+  settle_at_expiry: true
+  # 1 is the minimum the engine allows: a signal computed on bar t cannot fill on bar t.
+  execution_delay_bars: 1
+
+execution:
+  slippage: 0.0
+  max_volume_fraction: 0.10
+  max_spread: 0.05
+  require_quote: true
+  snap_to_tick: true
+
+fees:
+  model: kalshi_quadratic
+
+loader:
+  drop_empty_book: true
+  ffill_limit: 0
+
+# Held-out evaluation. Split by whole markets, never by bar: a 15-bar market resolves to
+# one outcome, so splitting inside it leaks that outcome into training.
+split:
+  kind: market
+  test_fraction: 0.3
+
+# Leave empty to skip. Two keys produce a heatmap on the first two axes.
+sweep_space:
+  window: [4, 6, 8, 10]
+  sigma: [1.0, 1.5, 2.0, 2.5]
+sweep_min_trades: 20
+
+guard: true

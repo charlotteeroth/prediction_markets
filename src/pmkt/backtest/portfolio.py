@@ -164,7 +164,9 @@ class PortfolioBacktest:
         if ordered.is_empty():
             return pl.DataFrame()
         return (
-            ordered.select("exit_ts", "ticker", "net_pnl")
+            # Named `ts`, matching the per-market equity frames the engine produces, so
+            # any consumer -- plot, dashboard, notebook -- reads one time column name.
+            ordered.select(pl.col("exit_ts").alias("ts"), "ticker", "net_pnl")
             .with_columns(
                 (pl.col("net_pnl").cum_sum() + initial_capital).alias("equity"),
             )
