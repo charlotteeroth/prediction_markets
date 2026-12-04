@@ -267,7 +267,10 @@ def corrupt_after(
 
     Two transforms are applied to the tail, and both are needed:
 
-    1. **A shuffle**, which destroys ordering and any path-dependent relationship.
+    1. **A row shuffle**, which destroys ordering and any path-dependent relationship.
+       One permutation is shared by every column, so rows move as units. Permuting each
+       column independently would scramble bid against ask within a row and produce
+       crossed books, which the engine would reject as malformed — measuring nothing.
     2. **A monotone affine remap** ``x -> a + b*x``, which destroys the aggregates a shuffle
        leaves untouched. This is the important half. A permutation preserves the mean,
        standard deviation, min, max and sum exactly, so a strategy leaking the future
@@ -287,15 +290,19 @@ def corrupt_after(
     offset = float(rng.uniform(0.05, 1.0 - scale - 0.05))
     volume_scale = float(rng.uniform(0.2, 3.0))
 
+    tail_length = bars.height - split
+    if tail_length < 2:
+        return bars
+    # One permutation for every column: rows move together, so within-row invariants
+    # (bid <= ask, high >= low) survive.
+    order = rng.permutation(tail_length)
+
     out = bars
     for column in CORRUPTIBLE:
         if column not in out.columns:
             continue
         values = out[column].to_list()
         tail = values[split:]
-        if len(tail) < 2:
-            continue
-        order = rng.permutation(len(tail))
         shuffled = [tail[j] for j in order]
         if column in _UNBOUNDED:
             remapped = [None if v is None else v * volume_scale for v in shuffled]

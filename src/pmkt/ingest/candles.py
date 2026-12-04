@@ -67,7 +67,10 @@ def chunk_windows(
     if interval_minutes not in VALID_INTERVALS:
         raise ValueError(f"interval must be one of {VALID_INTERVALS}, got {interval_minutes}")
     if start > end:
-        return []
+        # Raise rather than return no work, matching Cutoff.trade_windows. A reversed
+        # window is a caller bug; returning [] would turn it into a backfill that quietly
+        # fetched nothing.
+        raise ValueError(f"start {start} is after end {end}")
     span = timedelta(minutes=interval_minutes * max_periods)
     windows: list[tuple[datetime, datetime]] = []
     cursor = start
@@ -81,8 +84,17 @@ def chunk_windows(
 
 
 def periods_in(start: datetime, end: datetime, interval_minutes: int) -> int:
-    """Number of candle periods a window spans, as the API counts them."""
-    return int((end - start).total_seconds() // (60 * interval_minutes))
+    """Number of candle periods a window spans, rounded **up**.
+
+    Rounding up rather than truncating is deliberate. This feeds the batch sizer, which
+    divides the 10,000 ticker-period budget by this number: truncating a window of 200.5
+    periods to 200 would admit 50 tickers for a true cost of 10,025 ticker-periods and earn
+    a 400 on a request that looked within budget. Rounding up is conservative in both of
+    this function's uses — it can only ever ask for a smaller batch or an extra chunk.
+    """
+    seconds = (end - start).total_seconds()
+    period_seconds = 60 * interval_minutes
+    return int(-(-seconds // period_seconds))
 
 
 @dataclass(frozen=True)
